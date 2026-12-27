@@ -1508,6 +1508,9 @@ void NetworkManager::setProperty(const QString &name, const QVariant &value)
 
         newDefaultRoute = selectDefaultRoute(path);
 
+        if (!newDefaultRoute)
+            newDefaultRoute = m_priv->m_invalidDefaultRoute;
+
         if (m_priv->m_defaultRoute != newDefaultRoute || m_priv->m_defaultRouteIsVPN) {
             qCDebug(lcConnman) << "Updating default route";
             m_priv->m_defaultRoute = newDefaultRoute;
